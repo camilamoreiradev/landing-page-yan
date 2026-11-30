@@ -1,0 +1,166 @@
+.hero {
+  position: relative;
+  padding: 28px var(--pad-x) 88px;
+  overflow-x: clip;
+}
+
+/* Kanji 柔術 (jiu-jitsu) flutuando ao fundo */
+.kanji {
+  position: absolute;
+  right: -10px;
+  top: 38%;
+  font-family: serif;
+  font-size: 120px;
+  font-weight: 700;
+  line-height: 1;
+  writing-mode: vertical-rl;
+  color: var(--ghost);
+  pointer-events: none;
+  user-select: none;
+  animation: drift 6s ease-in-out infinite alternate;
+}
+
+.inner {
+  position: relative;
+  max-width: 980px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 18px;
+}
+
+.playerReveal {
+  width: 100%;
+}
+
+.playerBox {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.player {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #0c0b0a;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+}
+
+/* Mini player: no celular fica embaixo à direita para não cobrir o texto */
+.floating {
+  position: fixed;
+  inset: auto;
+  z-index: 40;
+  right: 12px;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  width: min(56vw, 260px);
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  animation: pin-up 0.45s var(--ease);
+}
+
+.close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 1;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #f3eee6;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.title {
+  margin: 8px 0 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 900;
+  font-size: clamp(56px, 9vw, 120px);
+  line-height: 0.9;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.tagline {
+  margin: 0;
+  /* o padding compensa o espaçamento extra da última letra, mantendo o texto centralizado */
+  padding-left: 0.24em;
+  font-size: clamp(14px, 1.6vw, 20px);
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.ctaWrap {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.safe {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+@media (min-width: 768px) {
+  .hero {
+    padding: 48px var(--pad-x) 96px;
+  }
+
+  .kanji {
+    top: 40px;
+    font-size: 220px;
+  }
+
+  .inner {
+    gap: 22px;
+  }
+
+  .player {
+    border-radius: 18px;
+  }
+
+  .floating {
+    top: 84px;
+    right: 24px;
+    bottom: auto;
+    width: min(400px, calc(100vw - 48px));
+    border-radius: 14px;
+    animation-name: pin;
+  }
+
+  .close {
+    top: 8px;
+    right: 8px;
+  }
+
+  .title {
+    margin-top: 18px;
+  }
+
+  .tagline {
+    padding-left: 0.38em;
+    letter-spacing: 0.38em;
+  }
+
+  .ctaWrap {
+    margin-top: 14px;
+  }
+
+  .safe {
+    font-size: 14px;
+  }
+}

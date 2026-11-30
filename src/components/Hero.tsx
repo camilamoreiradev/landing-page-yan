@@ -1,0 +1,79 @@
+import { useEffect, useRef, useState } from 'react'
+import { useLang } from '../i18n/LangContext'
+import { CtaButton } from './CtaButton'
+import styles from './Hero.module.css'
+import { CloseIcon } from './icons'
+import { Reveal } from './Reveal'
+import { VideoPlaceholder } from './VideoPlaceholder'
+
+const HERO_GRADIENT = 'radial-gradient(120% 90% at 30% 20%, #3a342d 0%, #1b1916 55%, #0c0b0a 100%)'
+
+/** Fixa o player quando o hero sai pelo topo; "fechar" vale até o hero voltar a aparecer. */
+function useMiniPlayer() {
+  const boxRef = useRef<HTMLDivElement>(null)
+  const [pinned, setPinned] = useState(false)
+  const [dismissed, setDismissed] = useState(false)
+
+  useEffect(() => {
+    const el = boxRef.current
+    if (!el || typeof IntersectionObserver === 'undefined') return
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        const out = !entry.isIntersecting && entry.boundingClientRect.top < 0
+        setPinned(out)
+        if (!out) setDismissed(false)
+      },
+      { threshold: 0.15 },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+
+  return { boxRef, floating: pinned && !dismissed, dismiss: () => setDismissed(true) }
+}
+
+export function Hero() {
+  const { c } = useLang()
+  const { boxRef, floating, dismiss } = useMiniPlayer()
+
+  return (
+    <section id="topo" className={styles.hero}>
+      <div className={styles.kanji} aria-hidden="true">
+        柔術
+      </div>
+
+      <div className={styles.inner}>
+        <Reveal className={styles.playerReveal}>
+          <div ref={boxRef} className={styles.playerBox}>
+            <div className={`${styles.player} ${floating ? styles.floating : ''}`} data-pinned={floating}>
+              <VideoPlaceholder
+                label={c.heroVideo}
+                ariaLabel={c.playHero}
+                size={floating ? 'sm' : 'lg'}
+                gradient={HERO_GRADIENT}
+              />
+              {floating && (
+                <button type="button" onClick={dismiss} aria-label={c.closeMini} className={styles.close}>
+                  <CloseIcon />
+                </button>
+              )}
+            </div>
+          </div>
+        </Reveal>
+
+        <Reveal as="h1" delay={0.12} className={styles.title}>
+          Preguiça Jiu-Jitsu
+        </Reveal>
+        <Reveal as="p" delay={0.26} className={styles.tagline}>
+          {c.tagline}
+        </Reveal>
+        <Reveal delay={0.4} className={styles.ctaWrap}>
+          <CtaButton />
+        </Reveal>
+        <Reveal as="p" delay={0.55} className={styles.safe}>
+          {c.safe}
+        </Reveal>
+      </div>
+    </section>
+  )
+}

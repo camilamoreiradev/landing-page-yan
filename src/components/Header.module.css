@@ -1,0 +1,157 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--header-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  transition: background 0.4s;
+}
+
+.inner {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  min-width: 0;
+}
+
+.mark {
+  display: grid;
+  flex: none;
+}
+
+.mark svg {
+  width: 32px;
+  height: 32px;
+}
+
+.name {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 800;
+  font-size: 17px;
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+.langs {
+  display: flex;
+  padding: 3px;
+  gap: 2px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+}
+
+.lang {
+  position: relative;
+  min-width: 34px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  font: 700 12px var(--font-body);
+  letter-spacing: 0.06em;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.25s;
+}
+
+.langActive {
+  color: var(--on-accent);
+}
+
+/* Pílula que desliza até o idioma ativo */
+.pill {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.langLabel {
+  position: relative;
+}
+
+.theme {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.25s;
+}
+
+.theme:hover {
+  border-color: var(--accent);
+}
+
+.themeIcon {
+  display: grid;
+}
+
+@media (min-width: 768px) {
+  .inner {
+    padding: 14px 24px;
+    gap: 16px;
+  }
+
+  .brand {
+    gap: 12px;
+  }
+
+  .mark svg {
+    width: 40px;
+    height: 40px;
+  }
+
+  .name {
+    font-size: 22px;
+  }
+
+  .controls {
+    gap: 10px;
+  }
+
+  .langs {
+    padding: 4px;
+  }
+
+  .lang {
+    min-width: 44px;
+    height: 36px;
+    font-size: 13px;
+  }
+
+  .theme {
+    width: 44px;
+    height: 44px;
+  }
+}

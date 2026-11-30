@@ -1,0 +1,62 @@
+.cta {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 20px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--on-accent);
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 800;
+  font-size: 24px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s;
+}
+
+/* Faixa de brilho que atravessa o botão */
+.cta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  animation: shine 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.cta:hover {
+  opacity: 1;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(200, 174, 134, 0.35);
+}
+
+.cta:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.arrow {
+  display: grid;
+  transition: transform 0.25s var(--ease);
+}
+
+.cta:hover .arrow {
+  transform: translateX(4px);
+}
+
+@media (min-width: 768px) {
+  .cta {
+    min-height: 64px;
+    font-size: 28px;
+  }
+}
