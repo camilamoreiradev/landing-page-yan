@@ -14,8 +14,8 @@ const renderHeader = () =>
 describe('Header', () => {
   it('marca o idioma escolhido com aria-pressed', async () => {
     renderHeader()
-    const pt = screen.getByRole('button', { name: 'PT' })
-    const en = screen.getByRole('button', { name: 'EN' })
+    const pt = screen.getByRole('button', { name: /^PT/ })
+    const en = screen.getByRole('button', { name: /^EN/ })
     expect(pt).toHaveAttribute('aria-pressed', 'true')
     expect(en).toHaveAttribute('aria-pressed', 'false')
 
@@ -24,12 +24,20 @@ describe('Header', () => {
     expect(pt).toHaveAttribute('aria-pressed', 'false')
   })
 
-  it('botão de tema alterna entre escuro e claro', async () => {
+  it('botões de idioma anunciam o nome do idioma, na própria língua', () => {
     renderHeader()
-    const toggle = screen.getByRole('button', { name: 'Alternar tema claro/escuro' })
+    expect(screen.getByRole('button', { name: 'PT (Português)' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'EN (English)' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'ES (Español)' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'EN (English)' })).toHaveAttribute('lang', 'en')
+  })
+
+  it('botão de tema diz qual tema vai ativar e alterna', async () => {
+    renderHeader()
     expect(document.documentElement.dataset.theme).toBe('dark')
-    await userEvent.click(toggle)
+    await userEvent.click(screen.getByRole('button', { name: 'Ativar tema claro' }))
     expect(document.documentElement.dataset.theme).toBe('light')
+    expect(screen.getByRole('button', { name: 'Ativar tema escuro' })).toBeInTheDocument()
   })
 
   it('aparece sem depender do JavaScript de animação (entrada só por CSS)', () => {
@@ -39,7 +47,7 @@ describe('Header', () => {
 
   it('rótulo do botão de tema acompanha o idioma', async () => {
     renderHeader()
-    await userEvent.click(screen.getByRole('button', { name: 'ES' }))
-    expect(screen.getByRole('button', { name: 'Cambiar tema claro/oscuro' })).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: /^ES/ }))
+    expect(screen.getByRole('button', { name: 'Activar tema claro' })).toBeInTheDocument()
   })
 })

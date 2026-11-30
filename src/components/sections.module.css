@@ -1,7 +1,7 @@
 /* Casca comum das seções abaixo do hero */
 .section {
   position: relative;
-  padding: 32px var(--pad-x) 88px;
+  padding: 32px var(--pad-r) 88px var(--pad-l);
   transition: background 0.4s;
 }
 
@@ -21,6 +21,6 @@
 
 @media (min-width: 768px) {
   .section {
-    padding: 40px var(--pad-x) 110px;
+    padding: 40px var(--pad-r) 110px var(--pad-l);
   }
 }

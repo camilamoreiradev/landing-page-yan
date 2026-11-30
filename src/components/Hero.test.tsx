@@ -19,13 +19,17 @@ class ControlledObserver {
   }
 }
 
-const scrollHero = (visible: boolean) =>
+const emit = (entry: Partial<IntersectionObserverEntry>) =>
   act(() => {
-    heroCallback?.(
-      [{ isIntersecting: visible, boundingClientRect: { top: visible ? 0 : -400 } } as IntersectionObserverEntry],
-      {} as IntersectionObserver,
-    )
+    heroCallback?.([entry as IntersectionObserverEntry], {} as IntersectionObserver)
   })
+
+const scrollHero = (visible: boolean) =>
+  emit(
+    visible
+      ? { isIntersecting: true, intersectionRatio: 1, boundingClientRect: { top: 80 } as DOMRect }
+      : { isIntersecting: false, intersectionRatio: 0, boundingClientRect: { top: -400 } as DOMRect },
+  )
 
 const renderHero = () =>
   render(
@@ -71,6 +75,19 @@ describe('Hero', () => {
     expect(closeButton()).not.toBeInTheDocument()
     scrollHero(false)
     expect(closeButton()).toBeInTheDocument()
+  })
+
+  it('fixa assim que quase todo o vídeo sumiu por cima, sem esperar sair 100%', () => {
+    renderHero()
+    // só 10% do vídeo ainda aparece (o resto já passou por baixo do cabeçalho)
+    emit({ isIntersecting: true, intersectionRatio: 0.1, boundingClientRect: { top: -150 } as DOMRect })
+    expect(closeButton()).toBeInTheDocument()
+  })
+
+  it('não fixa enquanto boa parte do vídeo ainda aparece', () => {
+    renderHero()
+    emit({ isIntersecting: true, intersectionRatio: 0.6, boundingClientRect: { top: -40 } as DOMRect })
+    expect(closeButton()).not.toBeInTheDocument()
   })
 
   it('fechar esconde o mini player até o hero reaparecer', async () => {

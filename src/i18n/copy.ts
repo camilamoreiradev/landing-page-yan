@@ -4,6 +4,9 @@ export type Lang = (typeof LANGS)[number]
 
 export const HTML_LANG: Record<Lang, string> = { pt: 'pt-BR', en: 'en', es: 'es' }
 
+/** Nome de cada idioma na própria língua (para leitores de tela) */
+export const LANG_NAMES: Record<Lang, string> = { pt: 'Português', en: 'English', es: 'Español' }
+
 export interface Module {
   title: string
   video: string
@@ -17,7 +20,9 @@ export interface Faq {
 
 export interface Copy {
   closeMini: string
-  themeLabel: string
+  themeToLight: string
+  themeToDark: string
+  ratingLabel: string
   playHero: string
   heroVideo: string
   tagline: string
@@ -40,7 +45,9 @@ export interface Copy {
 export const COPY: Record<Lang, Copy> = {
   pt: {
     closeMini: 'Fechar mini player',
-    themeLabel: 'Alternar tema claro/escuro',
+    themeToLight: 'Ativar tema claro',
+    themeToDark: 'Ativar tema escuro',
+    ratingLabel: '5 de 5 estrelas',
     playHero: 'Assistir vídeo de apresentação',
     heroVideo: 'Vídeo de apresentação',
     tagline: 'Pense menos, aprenda mais.',
@@ -78,7 +85,9 @@ export const COPY: Record<Lang, Copy> = {
   },
   en: {
     closeMini: 'Close mini player',
-    themeLabel: 'Toggle light/dark theme',
+    themeToLight: 'Switch to light theme',
+    themeToDark: 'Switch to dark theme',
+    ratingLabel: '5 out of 5 stars',
     playHero: 'Watch intro video',
     heroVideo: 'Intro video',
     tagline: 'Think less, learn more.',
@@ -113,7 +122,9 @@ export const COPY: Record<Lang, Copy> = {
   },
   es: {
     closeMini: 'Cerrar mini reproductor',
-    themeLabel: 'Cambiar tema claro/oscuro',
+    themeToLight: 'Activar tema claro',
+    themeToDark: 'Activar tema oscuro',
+    ratingLabel: '5 de 5 estrellas',
     playHero: 'Ver video de presentación',
     heroVideo: 'Video de presentación',
     tagline: 'Piensa menos, aprende más.',

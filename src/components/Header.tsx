@@ -1,5 +1,5 @@
 import { AnimatePresence, m } from 'motion/react'
-import { LANGS } from '../i18n/copy'
+import { HTML_LANG, LANG_NAMES, LANGS } from '../i18n/copy'
 import { useLang } from '../i18n/LangContext'
 import { useTheme } from '../theme/useTheme'
 import styles from './Header.module.css'
@@ -31,6 +31,9 @@ export function Header() {
                 <button
                   key={l}
                   type="button"
+                  // Nome completo para leitor de tela, pronunciado na própria língua (lang)
+                  aria-label={`${l.toUpperCase()} (${LANG_NAMES[l]})`}
+                  lang={HTML_LANG[l]}
                   aria-pressed={active}
                   onClick={() => setLang(l)}
                   className={`${styles.lang} ${active ? styles.langActive : ''}`}
@@ -48,7 +51,12 @@ export function Header() {
             })}
           </div>
 
-          <button type="button" onClick={toggleTheme} aria-label={c.themeLabel} className={styles.theme}>
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={theme === 'dark' ? c.themeToLight : c.themeToDark}
+            className={styles.theme}
+          >
             <AnimatePresence mode="wait" initial={false}>
               <m.span
                 key={theme}

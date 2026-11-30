@@ -19,13 +19,16 @@ function useMiniPlayer() {
   useEffect(() => {
     const el = boxRef.current
     if (!el || typeof IntersectionObserver === 'undefined') return
+    // A área visível começa abaixo do cabeçalho fixo: o vídeo "some" quando passa por baixo dele
+    const headerHeight = document.querySelector('header')?.offsetHeight ?? 0
     const io = new IntersectionObserver(
       ([entry]) => {
-        const out = !entry.isIntersecting && entry.boundingClientRect.top < 0
+        // Fixa quando resta menos de 15% do vídeo à vista e ele saiu por cima (não por baixo)
+        const out = entry.intersectionRatio < 0.15 && entry.boundingClientRect.top < headerHeight
         setPinned(out)
         if (!out) setDismissed(false)
       },
-      { threshold: 0.15 },
+      { threshold: [0, 0.15], rootMargin: `-${headerHeight}px 0px 0px 0px` },
     )
     io.observe(el)
     return () => io.disconnect()

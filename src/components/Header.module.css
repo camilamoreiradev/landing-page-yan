@@ -20,7 +20,7 @@
 .inner {
   max-width: var(--container);
   margin: 0 auto;
-  padding: 10px 14px;
+  padding: 10px max(14px, env(safe-area-inset-right)) 10px max(14px, env(safe-area-inset-left));
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -49,7 +49,7 @@
   font-family: var(--font-display);
   font-style: italic;
   font-weight: 800;
-  font-size: 17px;
+  font-size: 15px;
   line-height: 0.95;
   letter-spacing: 0.02em;
   text-transform: uppercase;
@@ -125,9 +125,16 @@
   display: grid;
 }
 
+/* De 360px para cima o nome cabe maior mesmo com a fonte reserva */
+@media (min-width: 360px) {
+  .name {
+    font-size: 17px;
+  }
+}
+
 @media (min-width: 768px) {
   .inner {
-    padding: 14px 24px;
+    padding: 14px max(24px, env(safe-area-inset-right)) 14px max(24px, env(safe-area-inset-left));
     gap: 16px;
   }
 

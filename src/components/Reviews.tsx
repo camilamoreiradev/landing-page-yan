@@ -22,7 +22,7 @@ export function Reviews() {
             // O Reveal anima a entrada; o figure interno cuida do hover (transform próprio)
             <Reveal key={i} delay={i * 0.1} className={styles.cell}>
               <figure className={styles.card}>
-                <div className={styles.stars} role="img" aria-label="5/5">
+                <div className={styles.stars} role="img" aria-label={c.ratingLabel}>
                   {STARS.map((n) => (
                     <m.span
                       key={n}

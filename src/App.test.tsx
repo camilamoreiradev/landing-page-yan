@@ -11,6 +11,7 @@ describe('App', () => {
     expect(titles).toEqual(['Conteúdo', 'Perguntas frequentes', 'Avaliações', 'Treine com mais estratégia'])
     expect(screen.getAllByRole('link', { name: /Adquira já/ })).toHaveLength(2)
     expect(screen.getByText('© 2026 Preguiça Jiu-Jitsu')).toBeInTheDocument()
+    expect(screen.getAllByRole('img', { name: '5 de 5 estrelas' })).toHaveLength(3)
   })
 
   // Os recursos de animação precisam estar no JS principal; sem eles a resposta fica presa invisível
@@ -23,8 +24,9 @@ describe('App', () => {
 
   it('trocar o idioma traduz a página inteira', async () => {
     render(<App />)
-    await userEvent.click(screen.getByRole('button', { name: 'ES' }))
+    await userEvent.click(screen.getByRole('button', { name: /^ES/ }))
     expect(screen.getByRole('heading', { level: 2, name: 'Opiniones' })).toBeInTheDocument()
+    expect(screen.getAllByRole('img', { name: '5 de 5 estrellas' })).toHaveLength(3)
     expect(screen.getByRole('heading', { level: 3, name: 'Guardia' })).toBeInTheDocument()
     expect(screen.getAllByRole('link', { name: /Adquiérelo ya/ })).toHaveLength(2)
     expect(screen.getByText('Todos los derechos reservados.')).toBeInTheDocument()

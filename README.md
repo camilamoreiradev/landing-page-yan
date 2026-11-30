@@ -42,7 +42,8 @@ Outros comandos:
 | Textos, perguntas e avaliações | [`src/i18n/copy.ts`](src/i18n/copy.ts) |
 | Nomes dos alunos nas avaliações | `studentName` em [`src/i18n/copy.ts`](src/i18n/copy.ts) |
 
-Enquanto `CHECKOUT_URL` estiver com o marcador `[LINK DO CHECKOUT KIWIFY]`, o botão "Adquira já" não navega.
+O botão "Adquira já" só vira link quando `CHECKOUT_URL` for um endereço completo começando com `https://`.
+Enquanto estiver com o marcador `[LINK DO CHECKOUT KIWIFY]`, ele não navega (nem em nova aba).
 
 ## Publicação
 

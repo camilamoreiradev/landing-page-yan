@@ -7,6 +7,16 @@
     <meta name="theme-color" content="#0E0D0C" />
     <meta name="description" content="Preguiça Jiu-Jitsu — Pense menos, aprenda mais. Curso de passagem e guarda com didática simples e direta." />
     <title>Preguiça Jiu-Jitsu</title>
+    <script>
+      // Aplica o tema salvo antes do primeiro desenho, para não piscar do escuro para o claro
+      try {
+        var saved = localStorage.getItem('pj-theme')
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.dataset.theme = saved
+          document.querySelector('meta[name="theme-color"]').content = saved === 'light' ? '#F5F0E8' : '#0E0D0C'
+        }
+      } catch (e) {}
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

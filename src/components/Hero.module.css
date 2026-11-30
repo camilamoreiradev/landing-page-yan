@@ -1,6 +1,7 @@
 .hero {
   position: relative;
-  padding: 28px var(--pad-x) 88px;
+  padding: 28px var(--pad-r) 88px var(--pad-l);
+  overflow-x: hidden; /* iOS 15 e anteriores não conhecem clip */
   overflow-x: clip;
 }
 
@@ -56,7 +57,7 @@
   position: fixed;
   inset: auto;
   z-index: 40;
-  right: 12px;
+  right: calc(12px + env(safe-area-inset-right));
   bottom: calc(12px + env(safe-area-inset-bottom));
   width: min(56vw, 260px);
   aspect-ratio: 16 / 9;
@@ -125,7 +126,7 @@
 
 @media (min-width: 768px) {
   .hero {
-    padding: 48px var(--pad-x) 96px;
+    padding: 48px var(--pad-r) 96px var(--pad-l);
   }
 
   .kanji {

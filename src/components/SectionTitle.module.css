@@ -1,13 +1,13 @@
 .wrap {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   margin-bottom: 28px;
 }
 
 .bar {
   flex: none;
-  width: 44px;
+  width: 32px;
   height: 4px;
   border-radius: 4px;
   background: var(--accent);
@@ -15,13 +15,23 @@
 }
 
 .title {
+  min-width: 0;
   margin: 0;
+  overflow-wrap: break-word;
+  hyphens: auto;
   font-family: var(--font-display);
   font-style: italic;
   font-weight: 900;
-  font-size: clamp(40px, 5vw, 64px);
+  /* abaixo de 360px fica menor para caber mesmo com a fonte reserva (mais larga) */
+  font-size: 31px;
   line-height: 1;
   text-transform: uppercase;
+}
+
+@media (min-width: 360px) {
+  .title {
+    font-size: clamp(34px, 10.5vw, 40px);
+  }
 }
 
 @media (min-width: 768px) {
@@ -32,5 +42,9 @@
 
   .bar {
     width: 56px;
+  }
+
+  .title {
+    font-size: clamp(40px, 5vw, 64px);
   }
 }
