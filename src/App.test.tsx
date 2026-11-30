@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import App from './App'
@@ -11,6 +11,14 @@ describe('App', () => {
     expect(titles).toEqual(['Conteúdo', 'Perguntas frequentes', 'Avaliações', 'Treine com mais estratégia'])
     expect(screen.getAllByRole('link', { name: /Adquira já/ })).toHaveLength(2)
     expect(screen.getByText('© 2026 Preguiça Jiu-Jitsu')).toBeInTheDocument()
+  })
+
+  // Os recursos de animação precisam estar no JS principal; sem eles a resposta fica presa invisível
+  it('resposta do FAQ termina de abrir', async () => {
+    render(<App />)
+    await userEvent.click(screen.getByRole('button', { name: 'Por quanto tempo terei acesso?' }))
+    const panel = document.getElementById('faq-panel-1')!
+    await waitFor(() => expect(panel.style.opacity).toBe('1'), { timeout: 2000 })
   })
 
   it('trocar o idioma traduz a página inteira', async () => {

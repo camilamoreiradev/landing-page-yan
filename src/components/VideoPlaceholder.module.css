@@ -9,6 +9,12 @@
   opacity: 1;
 }
 
+/* Contorno de foco por dentro: o contêiner do vídeo tem overflow hidden */
+.link:focus-visible {
+  outline-offset: -4px;
+  border-radius: inherit;
+}
+
 .bg {
   position: absolute;
   inset: 0;

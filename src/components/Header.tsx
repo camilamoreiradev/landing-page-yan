@@ -5,19 +5,12 @@ import { useTheme } from '../theme/useTheme'
 import styles from './Header.module.css'
 import { LogoMark, MoonIcon, SunIcon } from './icons'
 
-const EASE = [0.2, 0.7, 0.2, 1] as const
-
 export function Header() {
   const { lang, setLang, c } = useLang()
   const { theme, toggleTheme } = useTheme()
 
   return (
-    <m.header
-      className={styles.header}
-      initial={{ y: -24, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6, ease: EASE }}
-    >
+    <header className={styles.header}>
       <div className={styles.inner}>
         <a href="#topo" className={styles.brand}>
           <span className={styles.mark}>
@@ -71,6 +64,6 @@ export function Header() {
           </button>
         </div>
       </div>
-    </m.header>
+    </header>
   )
 }

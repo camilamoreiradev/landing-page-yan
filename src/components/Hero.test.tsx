@@ -49,6 +49,23 @@ describe('Hero', () => {
     expect(screen.getByRole('link', { name: /Adquira já/ })).toBeInTheDocument()
   })
 
+  it('título aparece sem depender do JavaScript de animação (entrada só por CSS)', () => {
+    renderHero()
+    expect(screen.getByRole('heading', { level: 1 }).style.opacity).toBe('')
+  })
+
+  it('mini player fixo não fica dentro de elemento movido/apagado pelo Motion', () => {
+    renderHero()
+    scrollHero(false)
+    const player = document.querySelector('[data-pinned="true"]') as HTMLElement
+    expect(player).not.toBeNull()
+    // transform/opacity num ancestral prenderia o position:fixed fora da tela (ex.: recarregar no meio da página)
+    for (let el = player.parentElement; el && el.tagName !== 'SECTION'; el = el.parentElement) {
+      expect(el.style.transform, el.className).toBe('')
+      expect(el.style.opacity, el.className).toBe('')
+    }
+  })
+
   it('fixa o mini player quando o hero sai pelo topo', () => {
     renderHero()
     expect(closeButton()).not.toBeInTheDocument()

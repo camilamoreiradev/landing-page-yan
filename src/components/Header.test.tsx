@@ -32,6 +32,11 @@ describe('Header', () => {
     expect(document.documentElement.dataset.theme).toBe('light')
   })
 
+  it('aparece sem depender do JavaScript de animação (entrada só por CSS)', () => {
+    renderHeader()
+    expect(screen.getByRole('banner').style.opacity).toBe('')
+  })
+
   it('rótulo do botão de tema acompanha o idioma', async () => {
     renderHeader()
     await userEvent.click(screen.getByRole('button', { name: 'ES' }))

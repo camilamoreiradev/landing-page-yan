@@ -1,4 +1,4 @@
-import { LazyMotion, MotionConfig } from 'motion/react'
+import { domMax, LazyMotion, MotionConfig } from 'motion/react'
 import { Content } from './components/Content'
 import { Faq } from './components/Faq'
 import { FinalCta } from './components/FinalCta'
@@ -8,13 +8,11 @@ import { Hero } from './components/Hero'
 import { Reviews } from './components/Reviews'
 import { LangProvider } from './i18n/LangContext'
 
-// Os recursos de animação (domMax, inclui layoutId) chegam num arquivo à parte, depois do primeiro desenho
-const loadFeatures = () => import('./motionFeatures').then((mod) => mod.default)
-
 export default function App() {
   return (
-    // strict: só componentes `m` são aceitos, garantindo que o carregamento parcial funcione
-    <LazyMotion features={loadFeatures} strict>
+    // Recursos de animação (domMax, inclui layoutId) vão junto no JS principal: se viessem num arquivo
+    // à parte e ele falhasse, tudo que começa invisível ficaria invisível. strict: só componentes `m`.
+    <LazyMotion features={domMax} strict>
       <MotionConfig reducedMotion="user">
         <LangProvider>
           <Header />

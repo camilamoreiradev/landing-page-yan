@@ -54,6 +54,13 @@
   transform: translateX(4px);
 }
 
+/* Com "reduzir movimento" o brilho pararia no meio do botão: some de vez */
+@media (prefers-reduced-motion: reduce) {
+  .cta::after {
+    display: none;
+  }
+}
+
 @media (min-width: 768px) {
   .cta {
     min-height: 64px;

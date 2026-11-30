@@ -36,6 +36,12 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+/* Contorno de foco por dentro: o .item tem overflow hidden e cortaria o contorno externo */
+.question:focus-visible {
+  outline-offset: -3px;
+  border-radius: 14px;
+}
+
 .icon {
   flex: none;
   display: grid;

@@ -1,12 +1,14 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { useLang } from '../i18n/LangContext'
 import { CtaButton } from './CtaButton'
 import styles from './Hero.module.css'
 import { CloseIcon } from './icons'
-import { Reveal } from './Reveal'
 import { VideoPlaceholder } from './VideoPlaceholder'
 
 const HERO_GRADIENT = 'radial-gradient(120% 90% at 30% 20%, #3a342d 0%, #1b1916 55%, #0c0b0a 100%)'
+
+/** Atraso da animação de entrada (.enter), igual ao ritmo do protótipo. */
+const delay = (seconds: number) => ({ '--d': `${seconds}s` }) as CSSProperties
 
 /** Fixa o player quando o hero sai pelo topo; "fechar" vale até o hero voltar a aparecer. */
 function useMiniPlayer() {
@@ -42,8 +44,10 @@ export function Hero() {
         柔術
       </div>
 
+      {/* Entrada por CSS (.enter), não pelo Motion: aparece mesmo sem o JS de animação e não deixa
+          transform no ancestral do mini player fixo. --d é o atraso de cada item. */}
       <div className={styles.inner}>
-        <Reveal className={styles.playerReveal}>
+        <div className={`enter ${styles.playerReveal}`}>
           <div ref={boxRef} className={styles.playerBox}>
             <div className={`${styles.player} ${floating ? styles.floating : ''}`} data-pinned={floating}>
               <VideoPlaceholder
@@ -59,20 +63,20 @@ export function Hero() {
               )}
             </div>
           </div>
-        </Reveal>
+        </div>
 
-        <Reveal as="h1" delay={0.12} className={styles.title}>
+        <h1 className={`enter ${styles.title}`} style={delay(0.12)}>
           Preguiça <span className={styles.nowrap}>Jiu-Jitsu</span>
-        </Reveal>
-        <Reveal as="p" delay={0.26} className={styles.tagline}>
+        </h1>
+        <p className={`enter ${styles.tagline}`} style={delay(0.26)}>
           {c.tagline}
-        </Reveal>
-        <Reveal delay={0.4} className={styles.ctaWrap}>
+        </p>
+        <div className={`enter ${styles.ctaWrap}`} style={delay(0.4)}>
           <CtaButton />
-        </Reveal>
-        <Reveal as="p" delay={0.55} className={styles.safe}>
+        </div>
+        <p className={`enter ${styles.safe}`} style={delay(0.55)}>
           {c.safe}
-        </Reveal>
+        </p>
       </div>
     </section>
   )
