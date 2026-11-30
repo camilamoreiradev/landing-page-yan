@@ -1,0 +1,36 @@
+.wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.bar {
+  flex: none;
+  width: 44px;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--accent);
+  transform-origin: left center;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 900;
+  font-size: clamp(40px, 5vw, 64px);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+@media (min-width: 768px) {
+  .wrap {
+    gap: 18px;
+    margin-bottom: 40px;
+  }
+
+  .bar {
+    width: 56px;
+  }
+}

@@ -1,0 +1,26 @@
+/* Casca comum das seções abaixo do hero */
+.section {
+  position: relative;
+  padding: 32px var(--pad-x) 88px;
+  transition: background 0.4s;
+}
+
+.alt {
+  background: var(--bg2);
+}
+
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+}
+
+.narrow {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding: 40px var(--pad-x) 110px;
+  }
+}

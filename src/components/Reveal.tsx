@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from 'motion/react'
+import { m, useReducedMotion } from 'motion/react'
 import type { ReactNode } from 'react'
 
 const EASE = [0.2, 0.7, 0.2, 1] as const
@@ -24,7 +24,7 @@ export function Reveal({ as = 'div', delay = 0, className, children }: RevealPro
     return <Plain className={className}>{children}</Plain>
   }
 
-  const Animated = motion[as]
+  const Animated = m[as]
   return (
     <Animated
       className={className}

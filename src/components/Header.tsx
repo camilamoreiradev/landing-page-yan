@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence, m } from 'motion/react'
 import { LANGS } from '../i18n/copy'
 import { useLang } from '../i18n/LangContext'
 import { useTheme } from '../theme/useTheme'
@@ -12,7 +12,7 @@ export function Header() {
   const { theme, toggleTheme } = useTheme()
 
   return (
-    <motion.header
+    <m.header
       className={styles.header}
       initial={{ y: -24, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
@@ -43,7 +43,7 @@ export function Header() {
                   className={`${styles.lang} ${active ? styles.langActive : ''}`}
                 >
                   {active && (
-                    <motion.span
+                    <m.span
                       layoutId="lang-pill"
                       className={styles.pill}
                       transition={{ type: 'spring', stiffness: 500, damping: 38 }}
@@ -57,7 +57,7 @@ export function Header() {
 
           <button type="button" onClick={toggleTheme} aria-label={c.themeLabel} className={styles.theme}>
             <AnimatePresence mode="wait" initial={false}>
-              <motion.span
+              <m.span
                 key={theme}
                 className={styles.themeIcon}
                 initial={{ rotate: -90, scale: 0.6, opacity: 0 }}
@@ -66,11 +66,11 @@ export function Header() {
                 transition={{ duration: 0.25 }}
               >
                 {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
-              </motion.span>
+              </m.span>
             </AnimatePresence>
           </button>
         </div>
       </div>
-    </motion.header>
+    </m.header>
   )
 }
