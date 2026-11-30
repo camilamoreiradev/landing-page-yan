@@ -1,0 +1,146 @@
+/* Tokens de tema — valores do protótipo docs/referencia/Main.dc.html */
+:root {
+  --accent: #c8ae86;
+  --on-accent: #15130f;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-body: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --container: 1180px;
+  --pad-x: 20px;
+}
+
+html[data-theme='dark'] {
+  --bg: #0e0d0c;
+  --bg2: #1a1815;
+  --surface: #22201c;
+  --text: #f3eee6;
+  --muted: #b9b0a3;
+  --line: rgba(243, 238, 230, 0.14);
+  --ghost: rgba(243, 238, 230, 0.05);
+  --header-bg: rgba(14, 13, 12, 0.78);
+  --accent-text: var(--accent);
+  color-scheme: dark;
+}
+
+html[data-theme='light'] {
+  --bg: #f5f0e8;
+  --bg2: #e9e1d3;
+  --surface: #ffffff;
+  --text: #17140f;
+  --muted: #5c554b;
+  --line: rgba(23, 20, 15, 0.14);
+  --ghost: rgba(23, 20, 15, 0.06);
+  --header-bg: rgba(245, 240, 232, 0.82);
+  --accent-text: #8a6a3a;
+  color-scheme: light;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --pad-x: 24px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  transition:
+    background 0.4s,
+    color 0.4s;
+}
+
+a {
+  color: inherit;
+}
+
+a:hover {
+  opacity: 0.85;
+}
+
+button {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Animações contínuas (as de rolagem ficam com o Motion) */
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(200, 174, 134, 0.55);
+  }
+  100% {
+    box-shadow: 0 0 0 26px rgba(200, 174, 134, 0);
+  }
+}
+
+@keyframes shine {
+  from {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  to {
+    transform: translateX(220%) skewX(-20deg);
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-18px);
+  }
+}
+
+@keyframes pin {
+  from {
+    opacity: 0;
+    transform: translateY(-18px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
