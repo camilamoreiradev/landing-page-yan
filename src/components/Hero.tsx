@@ -62,7 +62,7 @@ export function Hero() {
         </Reveal>
 
         <Reveal as="h1" delay={0.12} className={styles.title}>
-          Preguiça Jiu-Jitsu
+          Preguiça <span className={styles.nowrap}>Jiu-Jitsu</span>
         </Reveal>
         <Reveal as="p" delay={0.26} className={styles.tagline}>
           {c.tagline}

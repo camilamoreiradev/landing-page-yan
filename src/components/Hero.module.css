@@ -92,7 +92,13 @@
   text-transform: uppercase;
 }
 
+/* "Jiu-Jitsu" nunca quebra no hífen */
+.nowrap {
+  white-space: nowrap;
+}
+
 .tagline {
+  text-wrap: balance;
   margin: 0;
   /* o padding compensa o espaçamento extra da última letra, mantendo o texto centralizado */
   padding-left: 0.24em;
@@ -109,6 +115,7 @@
 }
 
 .safe {
+  text-wrap: balance;
   margin: 0;
   font-size: 13px;
   line-height: 1.5;

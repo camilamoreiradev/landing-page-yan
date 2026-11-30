@@ -28,3 +28,6 @@ dist-ssr
 
 # Workspace do executor de planos
 .superpowers/
+
+# Configuração local do Claude Code
+.claude/

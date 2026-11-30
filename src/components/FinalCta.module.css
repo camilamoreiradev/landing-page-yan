@@ -13,6 +13,7 @@
 }
 
 .title {
+  text-wrap: balance;
   margin: 0;
   font-family: var(--font-display);
   font-style: italic;
@@ -23,6 +24,7 @@
 }
 
 .sub {
+  text-wrap: balance;
   margin: 0;
   font-size: 16px;
   line-height: 1.5;
