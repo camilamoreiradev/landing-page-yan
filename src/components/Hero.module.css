@@ -66,10 +66,11 @@
   animation: pin-up 0.45s var(--ease);
 }
 
+/* Canto esquerdo: o direito é do botão "abrir em nova janela" do player do Drive */
 .close {
   position: absolute;
   top: 6px;
-  right: 6px;
+  left: 6px;
   z-index: 1;
   width: 36px;
   height: 36px;
@@ -153,7 +154,7 @@
 
   .close {
     top: 8px;
-    right: 8px;
+    left: 8px;
   }
 
   .title {

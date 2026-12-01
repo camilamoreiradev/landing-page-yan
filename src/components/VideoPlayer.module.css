@@ -1,16 +1,24 @@
-.link {
+.cover {
   position: absolute;
   inset: 0;
   display: block;
+  overflow: hidden;
   -webkit-tap-highlight-color: transparent;
 }
 
-.link:hover {
-  opacity: 1;
+/* Botão de play ocupando a capa inteira */
+.button {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
 }
 
 /* Contorno de foco por dentro: o contêiner do vídeo tem overflow hidden */
-.link:focus-visible {
+.button:focus-visible {
   outline-offset: -4px;
   border-radius: inherit;
 }
@@ -18,11 +26,40 @@
 .bg {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   transition: transform 0.8s var(--ease);
 }
 
-.link:hover .bg {
+.button:hover .bg {
   transform: scale(1.05);
+}
+
+/* Escurece um pouco a capa para o botão de play se destacar */
+.shade {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(60% 60% at 50% 50%, rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0.12));
+}
+
+/* Player do vídeo (Drive/YouTube/Vimeo) */
+.frameBox {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #0c0b0a;
+}
+
+.frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  /* quando reduzido (Drive em quadro pequeno), encolhe a partir do canto */
+  transform-origin: 0 0;
 }
 
 .center {
@@ -46,7 +83,7 @@
   margin-left: 3px;
 }
 
-.link:hover .play {
+.button:hover .play {
   transform: scale(1.12);
 }
 

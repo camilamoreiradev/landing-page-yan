@@ -14,6 +14,13 @@ describe('App', () => {
     expect(screen.getAllByRole('img', { name: '5 de 5 estrelas' })).toHaveLength(3)
   })
 
+  it('os dois botões de compra levam ao checkout da Kiwify', () => {
+    render(<App />)
+    for (const cta of screen.getAllByRole('link', { name: /Adquira já/ })) {
+      expect(cta).toHaveAttribute('href', 'https://pay.kiwify.com.br/L6uoBon')
+    }
+  })
+
   // Os recursos de animação precisam estar no JS principal; sem eles a resposta fica presa invisível
   it('resposta do FAQ termina de abrir', async () => {
     render(<App />)

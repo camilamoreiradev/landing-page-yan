@@ -1,3 +1,12 @@
-// Troque estes marcadores pelos links reais antes de divulgar a página.
-export const CHECKOUT_URL = '[LINK DO CHECKOUT KIWIFY]'
-export const VIDEO_URL = '#video'
+// Links da página. Troque os marcadores pelos links reais antes de divulgar.
+
+/** Checkout da Kiwify: precisa ser um endereço completo começando com https:// */
+export const CHECKOUT_URL = 'https://pay.kiwify.com.br/L6uoBon'
+
+/**
+ * Vídeos: cole o link de compartilhar do Google Drive, YouTube ou Vimeo.
+ * No Drive, o arquivo precisa estar como "Qualquer pessoa com o link – Leitor".
+ * Sem link, fica o quadro provisório com a etiqueta "[ ... ]".
+ */
+export const HERO_VIDEO_URL = 'https://drive.google.com/file/d/1AkgInABJNCmP9aCNddh5LdBJFtkDv6KW/view?usp=sharing'
+export const DEMO_VIDEO_URL = ''

@@ -33,17 +33,23 @@ Outros comandos:
 | `npm run build` | gera a versão final em `dist/` |
 | `npm run preview` | abre a versão final localmente |
 
-## Antes de divulgar: troque os marcadores
+## Links e conteúdo
 
-| O quê | Onde |
-| --- | --- |
-| Link do checkout Kiwify | `CHECKOUT_URL` em [`src/config.ts`](src/config.ts) |
-| Link/embed dos vídeos | `VIDEO_URL` em [`src/config.ts`](src/config.ts) e o componente [`VideoPlaceholder`](src/components/VideoPlaceholder.tsx) |
-| Textos, perguntas e avaliações | [`src/i18n/copy.ts`](src/i18n/copy.ts) |
-| Nomes dos alunos nas avaliações | `studentName` em [`src/i18n/copy.ts`](src/i18n/copy.ts) |
+| O quê | Onde | Situação |
+| --- | --- | --- |
+| Checkout Kiwify | `CHECKOUT_URL` em [`src/config.ts`](src/config.ts) | configurado |
+| Vídeo de apresentação (topo) | `HERO_VIDEO_URL` em [`src/config.ts`](src/config.ts) + capa em `src/assets/hero-poster-*.jpg` | configurado (Google Drive) |
+| Vídeo de demonstração | `DEMO_VIDEO_URL` em [`src/config.ts`](src/config.ts) | pendente |
+| Textos, perguntas e avaliações | [`src/i18n/copy.ts`](src/i18n/copy.ts) | textos do protótipo |
+| Nomes dos alunos nas avaliações | `studentName` em [`src/i18n/copy.ts`](src/i18n/copy.ts) | pendente |
 
-O botão "Adquira já" só vira link quando `CHECKOUT_URL` for um endereço completo começando com `https://`.
-Enquanto estiver com o marcador `[LINK DO CHECKOUT KIWIFY]`, ele não navega (nem em nova aba).
+- **Checkout:** o botão "Adquira já" só vira link com um endereço completo começando com `https://`.
+- **Vídeos:** aceita o link de compartilhar do Google Drive, YouTube ou Vimeo
+  (conversão em [`src/lib/video.ts`](src/lib/video.ts)). No Drive, o arquivo precisa estar como
+  "Qualquer pessoa com o link – Leitor". O player só carrega depois que a pessoa toca no play.
+  O Drive não é feito para muito tráfego: para a divulgação, prefira YouTube (não listado) ou Vimeo.
+- **Capa do vídeo:** ao trocar o vídeo do topo, troque também `src/assets/hero-poster-640.jpg` e
+  `hero-poster-1280.jpg` (um quadro do vídeo em 640×360 e 1280×720).
 
 ## Publicação
 

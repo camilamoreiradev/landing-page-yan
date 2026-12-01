@@ -90,6 +90,32 @@ describe('Hero', () => {
     expect(closeButton()).not.toBeInTheDocument()
   })
 
+  it('tocar no play troca a capa pelo player do Drive', async () => {
+    renderHero()
+    expect(document.querySelector('iframe')).toBeNull()
+    await userEvent.click(screen.getByRole('button', { name: 'Assistir vídeo de apresentação' }))
+    const player = document.querySelector('iframe')!
+    expect(player).toHaveAttribute('src', 'https://drive.google.com/file/d/1AkgInABJNCmP9aCNddh5LdBJFtkDv6KW/preview')
+    expect(player).toHaveAttribute('title', 'Assistir vídeo de apresentação')
+    expect(player).toHaveAttribute('allowfullscreen')
+  })
+
+  it('vídeo continua tocando (mesmo iframe) quando vira mini player', async () => {
+    renderHero()
+    await userEvent.click(screen.getByRole('button', { name: 'Assistir vídeo de apresentação' }))
+    const before = document.querySelector('iframe')
+    scrollHero(false)
+    expect(document.querySelector('iframe')).toBe(before)
+  })
+
+  it('fechar o mini player para o vídeo (sem áudio tocando escondido)', async () => {
+    renderHero()
+    await userEvent.click(screen.getByRole('button', { name: 'Assistir vídeo de apresentação' }))
+    scrollHero(false)
+    await userEvent.click(closeButton()!)
+    expect(document.querySelector('iframe')).toBeNull()
+  })
+
   it('fechar esconde o mini player até o hero reaparecer', async () => {
     renderHero()
     scrollHero(false)

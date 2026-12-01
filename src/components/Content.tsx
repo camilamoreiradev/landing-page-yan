@@ -1,11 +1,12 @@
 import { m, type Variants } from 'motion/react'
+import { DEMO_VIDEO_URL } from '../config'
 import { useLang } from '../i18n/LangContext'
 import styles from './Content.module.css'
 import { Divider } from './Divider'
 import { Reveal } from './Reveal'
 import s from './sections.module.css'
 import { SectionTitle } from './SectionTitle'
-import { VideoPlaceholder } from './VideoPlaceholder'
+import { VideoPlayer } from './VideoPlayer'
 
 const DEMO_GRADIENT = 'radial-gradient(110% 90% at 70% 30%, #3d362e 0%, #1c1a17 60%, #0d0c0b 100%)'
 
@@ -45,7 +46,7 @@ export function Content() {
         </div>
 
         <Reveal className={styles.demo}>
-          <VideoPlaceholder label={c.demoVideo} ariaLabel={c.demoVideo} size="md" gradient={DEMO_GRADIENT} />
+          <VideoPlayer label={c.demoVideo} ariaLabel={c.demoVideo} size="md" gradient={DEMO_GRADIENT} videoUrl={DEMO_VIDEO_URL} />
         </Reveal>
       </div>
     </section>
