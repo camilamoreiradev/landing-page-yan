@@ -44,7 +44,7 @@ describe('toEmbedUrl', () => {
   })
 
   it('YouTube (watch, youtu.be e shorts) vira o player controlável pela API, tocando dentro da página', () => {
-    const embed = 'https://www.youtube.com/embed/dQw4w9WgXcQ?enablejsapi=1&playsinline=1&rel=0'
+    const embed = 'https://www.youtube.com/embed/dQw4w9WgXcQ?enablejsapi=1&playsinline=1&rel=0&controls=0&iv_load_policy=3'
     expect(toEmbedUrl('https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=10s')).toBe(embed)
     expect(toEmbedUrl('https://youtu.be/dQw4w9WgXcQ')).toBe(embed)
     expect(toEmbedUrl('https://youtube.com/shorts/dQw4w9WgXcQ')).toBe(embed)

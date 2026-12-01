@@ -75,7 +75,10 @@ interface VideoPlayerProps {
   videoUrl?: string
   /** Capa mostrada antes do play */
   poster?: Poster
-  /** YouTube: começa sozinho, sem som, depois que a página carrega (com som nenhum navegador permite) */
+  /**
+   * YouTube: começa sozinho depois que a página carrega. Tenta com som; se o navegador não deixar (ele só
+   * deixa depois de a pessoa interagir com a página), segue sem som e o som liga no primeiro toque na página.
+   */
   autoplay?: boolean
   /** Texto do botão que liga o som da prévia, ex.: "Ativar som" */
   unmuteLabel?: string
@@ -86,6 +89,10 @@ const ICON_SIZE = { lg: 30, md: 26, sm: 20 } as const
 // Estados do player do YouTube (onStateChange)
 const YT_ENDED = 0
 const YT_PLAYING = 1
+const YT_PAUSED = 2
+
+/** Tempo para ver se o navegador aceitou o som sozinho (se recusar, ele pausa o vídeo) */
+export const SOUND_CHECK_DELAY = 1500
 
 /**
  * O YouTube mostra os controles dele (título, botões, barra) nos primeiros segundos de vídeo. Na prévia sem
@@ -187,7 +194,18 @@ export function VideoPlayer({
   const [phase, setPhase] = useState<'cover' | 'preview' | 'playing'>('cover')
   const frameRef = useRef<HTMLIFrameElement>(null)
   const revealTimer = useRef<number | undefined>(undefined)
-  useEffect(() => () => window.clearTimeout(revealTimer.current), [])
+  const soundTimer = useRef<number | undefined>(undefined)
+  // Som da prévia: 'muted' (sem som), 'trying' (testando se o navegador aceita), 'on' (com som)
+  const sound = useRef<'muted' | 'trying' | 'on'>('muted')
+  // O foco só vai para o player quando a pessoa tocou nele, não quando o som ligou sozinho
+  const focusPlayer = useRef(false)
+  useEffect(
+    () => () => {
+      window.clearTimeout(revealTimer.current)
+      window.clearTimeout(soundTimer.current)
+    },
+    [],
+  )
 
   // A prévia começa depois que a página terminou de carregar, para não disputar a rede com a capa e o texto
   useEffect(() => {
@@ -211,6 +229,30 @@ export function VideoPlayer({
     },
     onState: (state) => {
       if (start !== 'preview') return
+      const player = youtube.current
+      // Primeira vez tocando: tenta ligar o som sem esperar o toque
+      if (state === YT_PLAYING && player && sound.current === 'muted' && soundTimer.current === undefined) {
+        sound.current = 'trying'
+        player.unMute()
+        soundTimer.current = window.setTimeout(() => {
+          if (sound.current !== 'trying') return
+          if (youtube.current?.isMuted()) {
+            sound.current = 'muted'
+            return
+          }
+          // o navegador aceitou: o vídeo aparece já com som, sem o selo "Ativar som"
+          sound.current = 'on'
+          window.clearTimeout(revealTimer.current)
+          setPhase('playing')
+        }, SOUND_CHECK_DELAY)
+      }
+      // O navegador recusou o som e pausou o vídeo: volta a tocar sem som
+      if (state === YT_PAUSED && player && sound.current === 'trying') {
+        sound.current = 'muted'
+        player.mute()
+        player.playVideo()
+        return
+      }
       // a capa sai um pouco depois de a prévia começar de fato; se a prévia terminar sem som, a capa volta
       if (state === YT_PLAYING && revealTimer.current === undefined) {
         revealTimer.current = window.setTimeout(() => setPhase((p) => (p === 'cover' ? 'preview' : p)), PREVIEW_REVEAL_DELAY)
@@ -221,20 +263,40 @@ export function VideoPlayer({
 
   // A capa (com o foco) some ao tocar: o foco passa para o player, para quem navega pelo teclado
   useEffect(() => {
-    if (phase === 'playing') frameRef.current?.focus({ preventScroll: true })
+    if (phase === 'playing' && focusPlayer.current) frameRef.current?.focus({ preventScroll: true })
   }, [phase])
+
+  /** Liga o som da prévia e volta ao início. Precisa rodar dentro de um toque: é o que libera o som. */
+  const soundOn = (player: YouTubePlayer) => {
+    sound.current = 'on'
+    window.clearTimeout(soundTimer.current)
+    player.unMute()
+    player.seekTo(0, true)
+  }
 
   const play = () => {
     const player = youtube.current
-    // Precisa ser aqui, dentro do toque: é o que faz o iPhone liberar o som
-    if (player && start === 'preview') {
-      player.unMute()
-      player.seekTo(0, true)
-    }
+    if (player && start === 'preview' && sound.current !== 'on') soundOn(player)
+    focusPlayer.current = true
     if (player && start !== 'tap') player.playVideo()
     if (start === null) setStart('tap')
     setPhase('playing')
   }
+
+  // Prévia sem som: o primeiro toque ou clique em qualquer ponto da página já liga o som
+  useEffect(() => {
+    if (start !== 'preview') return
+    const onClick = () => {
+      const player = youtube.current
+      if (!player || sound.current === 'on') return
+      soundOn(player)
+      player.playVideo()
+      window.clearTimeout(revealTimer.current)
+      setPhase((p) => (p === 'playing' ? p : 'playing'))
+    }
+    document.addEventListener('click', onClick)
+    return () => document.removeEventListener('click', onClick)
+  }, [start, youtube])
 
   const cover = (
     <>

@@ -92,7 +92,7 @@ export function Hero() {
               )}
               {/* Mesmo elemento no hero e no mini player: só o CSS muda, o vídeo segue tocando */}
               <div className={styles.screen}>
-                {/* Começa sozinho, sem som; depois que a pessoa fecha o mini player, não recomeça sozinho */}
+                {/* Começa sozinho (com som se o navegador deixar); depois que a pessoa fecha o mini player, não recomeça sozinho */}
                 <VideoPlayer
                   key={playerKey}
                   label={c.heroVideo}

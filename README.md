@@ -52,10 +52,13 @@ Outros comandos:
   pela API do YouTube ([`src/lib/youtube.ts`](src/lib/youtube.ts)). No iPhone/iPad, que só liberam som se o
   comando vier do próprio toque, o player carrega antes, escondido sob a capa (mesma técnica do
   [lite-youtube-embed](https://github.com/paulirish/lite-youtube-embed)). A legenda automática do YouTube
-  começa desligada porque os vídeos já têm legenda gravada (o botão CC continua funcionando).
-- **Vídeo de apresentação começa sozinho, sem som:** nenhum navegador deixa um vídeo começar sozinho com
-  som. Depois que a página carrega, a prévia roda sem som com o selo "Ativar som"; tocar no vídeo liga o
-  som e volta ao início. A capa fica por cima nos primeiros segundos, enquanto o YouTube mostra os
+  começa desligada porque os vídeos já têm legenda gravada. A barra de controles do YouTube fica escondida
+  (`controls=0` em [`src/lib/video.ts`](src/lib/video.ts)); tocar no vídeo pausa e volta a tocar. O título e
+  a logo do YouTube não dá para esconder: o YouTube não permite.
+- **Vídeo de apresentação começa sozinho:** depois que a página carrega, ele tenta tocar com som. Os
+  navegadores só deixam isso quando a pessoa já interagiu com o site (ex.: quem volta ao site); senão o
+  vídeo segue sem som, com o selo "Ativar som", e o primeiro toque ou clique em qualquer ponto da página
+  liga o som e volta ao início. A capa fica por cima nos primeiros segundos, enquanto o YouTube mostra os
   controles dele. Não começa sozinho para quem ativou "reduzir movimento" no aparelho nem no modo de
   economia de dados (prop `autoplay` do `VideoPlayer`, em [`src/components/Hero.tsx`](src/components/Hero.tsx)).
 - **Capas:** ao trocar um vídeo, troque também a capa em `src/assets/` (`hero-poster-*` ou `demo-poster-*`,

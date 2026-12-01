@@ -22,7 +22,7 @@ export function toEmbedUrl(link: string): string | null {
         ? url.pathname.slice(1)
         : (url.searchParams.get('v') ?? url.pathname.match(/\/(?:shorts|embed|live)\/([\w-]+)/)?.[1])
     // enablejsapi: a página manda o player tocar no toque da capa (ver VideoPlayer)
-    return id ? `https://www.youtube.com/embed/${id}?enablejsapi=1&playsinline=1&rel=0` : null
+    return id ? `https://www.youtube.com/embed/${id}?enablejsapi=1&playsinline=1&rel=0&controls=0&iv_load_policy=3` : null
   }
 
   if (host === 'vimeo.com') {

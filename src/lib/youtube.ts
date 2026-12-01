@@ -2,6 +2,8 @@
 export interface YouTubePlayer {
   playVideo(): void
   unMute(): void
+  mute(): void
+  isMuted(): boolean
   seekTo(seconds: number, allowSeekAhead: boolean): void
   /** Módulos carregados no player, ex.: ['captions'] */
   getOptions?(): string[]
