@@ -105,9 +105,10 @@
     font-size: 18px;
   }
 
+  /* 16:9 como o vídeo (sem faixas pretas ao tocar), na mesma largura do vídeo do topo */
   .demo {
-    margin-top: 40px;
-    aspect-ratio: 21 / 9;
+    max-width: 980px;
+    margin: 40px auto 0;
   }
 }
 

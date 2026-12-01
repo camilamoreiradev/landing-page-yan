@@ -11,11 +11,12 @@ import { VideoPlayer, type Poster } from './VideoPlayer'
 
 const HERO_GRADIENT = 'radial-gradient(120% 90% at 30% 20%, #3a342d 0%, #1b1916 55%, #0c0b0a 100%)'
 
-// Capa do vídeo de apresentação (quadro do próprio vídeo)
+// Capa do vídeo de apresentação (a mesma do YouTube)
 const HERO_POSTER: Poster = {
   src: poster1280,
   srcSet: `${poster640} 640w, ${poster1280} 1280w`,
   sizes: '(min-width: 1024px) 980px, calc(100vw - 40px)',
+  priority: true,
 }
 
 /** Atraso da animação de entrada (.enter), igual ao ritmo do protótipo. */

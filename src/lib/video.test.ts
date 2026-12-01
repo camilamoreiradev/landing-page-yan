@@ -43,11 +43,12 @@ describe('toEmbedUrl', () => {
     expect(toEmbedUrl('https://drive.google.com/open?id=abc_DEF-123')).toBe('https://drive.google.com/file/d/abc_DEF-123/preview')
   })
 
-  it('YouTube (watch, youtu.be e shorts) vira embed sem cookies, tocando ao abrir', () => {
-    const embed = 'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1&rel=0&playsinline=1'
+  it('YouTube (watch, youtu.be e shorts) vira o player controlável pela API, tocando dentro da página', () => {
+    const embed = 'https://www.youtube.com/embed/dQw4w9WgXcQ?enablejsapi=1&playsinline=1&rel=0'
     expect(toEmbedUrl('https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=10s')).toBe(embed)
     expect(toEmbedUrl('https://youtu.be/dQw4w9WgXcQ')).toBe(embed)
     expect(toEmbedUrl('https://youtube.com/shorts/dQw4w9WgXcQ')).toBe(embed)
+    expect(toEmbedUrl('https://youtu.be/31_-1-Ze0RM?si=abc')).toBe(embed.replace('dQw4w9WgXcQ', '31_-1-Ze0RM'))
   })
 
   it('Vimeo (público e não listado)', () => {

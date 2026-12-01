@@ -21,7 +21,8 @@ export function toEmbedUrl(link: string): string | null {
       host === 'youtu.be'
         ? url.pathname.slice(1)
         : (url.searchParams.get('v') ?? url.pathname.match(/\/(?:shorts|embed|live)\/([\w-]+)/)?.[1])
-    return id ? `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1` : null
+    // enablejsapi: a página manda o player tocar no toque da capa (ver VideoPlayer)
+    return id ? `https://www.youtube.com/embed/${id}?enablejsapi=1&playsinline=1&rel=0` : null
   }
 
   if (host === 'vimeo.com') {

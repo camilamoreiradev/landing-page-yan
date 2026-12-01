@@ -104,12 +104,12 @@ describe('Hero', () => {
     expect(closeButton()).not.toBeInTheDocument()
   })
 
-  it('tocar no play troca a capa pelo player do Drive', async () => {
+  it('tocar no play troca a capa pelo player do YouTube', async () => {
     renderHero()
     expect(document.querySelector('iframe')).toBeNull()
     await userEvent.click(screen.getByRole('button', { name: 'Assistir vídeo de apresentação' }))
     const player = document.querySelector('iframe')!
-    expect(player).toHaveAttribute('src', 'https://drive.google.com/file/d/1AkgInABJNCmP9aCNddh5LdBJFtkDv6KW/preview')
+    expect(player.src).toMatch(/^https:\/\/www\.youtube\.com\/embed\/7cZmrHpubBA\?/)
     expect(player).toHaveAttribute('title', 'Assistir vídeo de apresentação')
     expect(player).toHaveAttribute('allowfullscreen')
   })

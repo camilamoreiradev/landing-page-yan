@@ -22,12 +22,11 @@ describe('App', () => {
   })
 
   // Os recursos de animação precisam estar no JS principal; sem eles a resposta fica presa invisível
-  it('vídeo de demonstração: tocar no play abre o vídeo do Drive', async () => {
+  it('vídeo de demonstração: tocar no play abre o vídeo do YouTube', async () => {
     render(<App />)
     await userEvent.click(screen.getByRole('button', { name: 'Assistir vídeo de demonstração' }))
-    expect(screen.getByTitle('Assistir vídeo de demonstração')).toHaveAttribute(
-      'src',
-      'https://drive.google.com/file/d/1nBRTen6Jjz9tAXBv5G1wYaX5F3GgVfge/preview',
+    expect((screen.getByTitle('Assistir vídeo de demonstração') as HTMLIFrameElement).src).toMatch(
+      /^https:\/\/www\.youtube\.com\/embed\/31_-1-Ze0RM\?/,
     )
   })
 

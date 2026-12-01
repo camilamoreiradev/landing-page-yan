@@ -1,5 +1,6 @@
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react'
 import { embedMinWidth, frameLayout, toEmbedUrl } from '../lib/video'
+import { captionsOff, loadYouTubeApi, needsPreparedPlayer, type YouTubePlayer } from '../lib/youtube'
 import { PlayIcon } from './icons'
 import styles from './VideoPlayer.module.css'
 
@@ -8,7 +9,20 @@ import styles from './VideoPlayer.module.css'
  * no tamanho mínimo e reduzido com transform, para manter o layout completo dele (sem faixa preta
  * nem corte). É sempre o mesmo iframe: mudar de tamanho (hero ↔ mini player) não recarrega o vídeo.
  */
-function EmbedFrame({ src, title, minWidth }: { src: string; title: string; minWidth: number }) {
+function EmbedFrame({
+  src,
+  title,
+  minWidth,
+  frameRef,
+  hidden,
+}: {
+  src: string
+  title: string
+  minWidth: number
+  frameRef: RefObject<HTMLIFrameElement | null>
+  /** Carregado, mas ainda escondido sob a capa (iPhone, ver needsPreparedPlayer) */
+  hidden: boolean
+}) {
   const boxRef = useRef<HTMLDivElement>(null)
   const [box, setBox] = useState({ width: 0, height: 0 })
 
@@ -25,13 +39,16 @@ function EmbedFrame({ src, title, minWidth }: { src: string; title: string; minW
 
   const layout = frameLayout(box.width, box.height, minWidth)
   return (
-    <div ref={boxRef} className={styles.frameBox}>
+    <div ref={boxRef} className={styles.frameBox} style={hidden ? { visibility: 'hidden' } : undefined}>
       <iframe
+        ref={frameRef}
         className={styles.frame}
         src={src}
         title={title}
         allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
         allowFullScreen
+        // o YouTube recusa tocar (erro 153) se não souber de qual site vem o pedido
+        referrerPolicy="strict-origin-when-cross-origin"
         style={layout ? { width: layout.width, height: layout.height, transform: `scale(${layout.scale})` } : undefined}
       />
     </div>
@@ -42,6 +59,8 @@ export interface Poster {
   src: string
   srcSet?: string
   sizes?: string
+  /** Capa visível ao abrir a página (carrega primeiro); as demais carregam ao chegar perto */
+  priority?: boolean
 }
 
 interface VideoPlayerProps {
@@ -60,22 +79,88 @@ interface VideoPlayerProps {
 
 const ICON_SIZE = { lg: 30, md: 26, sm: 20 } as const
 
+/** Liga o iframe do YouTube à API dele, para a página poder mandar o vídeo tocar. */
+function useYouTubeControl(frameRef: RefObject<HTMLIFrameElement | null>, enabled: boolean, playWhenReady: boolean) {
+  const player = useRef<YouTubePlayer | null>(null)
+
+  useEffect(() => {
+    const frame = frameRef.current
+    if (!enabled || !frame) return
+    let active = true
+    loadYouTubeApi()
+      .then((YT) => {
+        if (!active || !frame.isConnected) return
+        // Legenda automática começa desligada, uma vez só: se a pessoa ligar no botão CC, fica ligada
+        let captionsHandled = false
+        const handleCaptions = ({ target }: { target: YouTubePlayer }) => {
+          if (!captionsHandled) captionsHandled = captionsOff(target)
+        }
+        new YT.Player(frame, {
+          events: {
+            onReady: (event) => {
+              if (!active) return
+              player.current = event.target
+              // o autoplay do endereço sozinho falha em alguns celulares
+              if (playWhenReady) event.target.playVideo()
+              handleCaptions(event)
+            },
+            // as legendas carregam quando o vídeo começa
+            onApiChange: handleCaptions,
+            onStateChange: handleCaptions,
+          },
+        })
+      })
+      // sem a API, o player do YouTube continua funcionando pelo botão de play dele
+      .catch(() => {})
+    return () => {
+      active = false
+      player.current = null
+    }
+  }, [frameRef, enabled, playWhenReady])
+
+  return player
+}
+
 /**
- * Capa com botão de play que, ao ser tocada, vira o player do vídeo no mesmo lugar.
- * O player só carrega depois do toque, para a página abrir leve. Preenche o contêiner pai.
+ * Capa com botão de play que, ao ser tocada, vira o player do vídeo no mesmo lugar, já tocando.
+ * O player só carrega depois do toque, para a página abrir leve. Exceção: YouTube no iPhone/iPad, onde ele
+ * carrega antes, escondido sob a capa, porque lá o som só é liberado se o comando sair do próprio toque.
+ * Preenche o contêiner pai.
  */
 export function VideoPlayer({ label, ariaLabel, size, gradient, videoUrl = '', poster }: VideoPlayerProps) {
   const embedUrl = toEmbedUrl(videoUrl)
+  const isYouTube = embedUrl?.startsWith('https://www.youtube.com/embed/') ?? false
+  const [prepared] = useState(() => isYouTube && needsPreparedPlayer())
   const [playing, setPlaying] = useState(false)
+  const frameRef = useRef<HTMLIFrameElement>(null)
+  const showFrame = embedUrl !== null && (playing || prepared)
+  const youtube = useYouTubeControl(frameRef, isYouTube && showFrame, !prepared)
 
-  if (playing && embedUrl) {
-    return <EmbedFrame src={embedUrl} title={ariaLabel} minWidth={embedMinWidth(videoUrl)} />
+  // A capa (com o foco) some ao tocar: o foco passa para o player, para quem navega pelo teclado
+  useEffect(() => {
+    if (playing) frameRef.current?.focus({ preventScroll: true })
+  }, [playing])
+
+  const play = () => {
+    // Precisa ser aqui, dentro do toque: é o que faz o iPhone liberar o som
+    if (prepared) youtube.current?.playVideo()
+    setPlaying(true)
   }
 
+  const frameSrc =
+    embedUrl && isYouTube ? `${embedUrl}&origin=${encodeURIComponent(location.origin)}${prepared ? '' : '&autoplay=1'}` : embedUrl
   const cover = (
     <>
       {poster ? (
-        <img className={styles.bg} src={poster.src} srcSet={poster.srcSet} sizes={poster.sizes} alt="" fetchPriority="high" />
+        <img
+          className={styles.bg}
+          src={poster.src}
+          srcSet={poster.srcSet}
+          sizes={poster.sizes}
+          alt=""
+          fetchPriority={poster.priority ? 'high' : 'auto'}
+          loading={poster.priority ? 'eager' : 'lazy'}
+        />
       ) : (
         <div className={styles.bg} style={{ background: gradient }} />
       )}
@@ -90,17 +175,25 @@ export function VideoPlayer({ label, ariaLabel, size, gradient, videoUrl = '', p
     </>
   )
 
-  if (embedUrl) {
+  if (!frameSrc) {
     return (
-      <button type="button" aria-label={ariaLabel} className={`${styles.cover} ${styles.button}`} onClick={() => setPlaying(true)}>
+      <div role="img" aria-label={label} className={styles.cover}>
         {cover}
-      </button>
+      </div>
     )
   }
 
+  // Sempre na mesma ordem (player, capa): o player nunca é recriado quando a capa some
   return (
-    <div role="img" aria-label={label} className={styles.cover}>
-      {cover}
-    </div>
+    <>
+      {showFrame && (
+        <EmbedFrame src={frameSrc} title={ariaLabel} minWidth={embedMinWidth(videoUrl)} frameRef={frameRef} hidden={!playing} />
+      )}
+      {!playing && (
+        <button type="button" aria-label={ariaLabel} className={`${styles.cover} ${styles.button}`} onClick={play}>
+          {cover}
+        </button>
+      )}
+    </>
   )
 }

@@ -38,18 +38,23 @@ Outros comandos:
 | O quê | Onde | Situação |
 | --- | --- | --- |
 | Checkout Kiwify | `CHECKOUT_URL` em [`src/config.ts`](src/config.ts) | configurado |
-| Vídeo de apresentação (topo) | `HERO_VIDEO_URL` em [`src/config.ts`](src/config.ts) + capa em `src/assets/hero-poster-*.jpg` | configurado (Google Drive) |
-| Vídeo de demonstração | `DEMO_VIDEO_URL` em [`src/config.ts`](src/config.ts) | configurado (Google Drive) |
+| Vídeo de apresentação (topo) | `HERO_VIDEO_URL` em [`src/config.ts`](src/config.ts) + capa em `src/assets/hero-poster-*.jpg` | configurado (YouTube, não listado) |
+| Vídeo de demonstração | `DEMO_VIDEO_URL` em [`src/config.ts`](src/config.ts) + capa em `src/assets/demo-poster-*.jpg` | configurado (YouTube, não listado) |
 | Textos, perguntas e avaliações | [`src/i18n/copy.ts`](src/i18n/copy.ts) | textos do protótipo |
 | Nomes dos alunos nas avaliações | `studentName` em [`src/i18n/copy.ts`](src/i18n/copy.ts) | pendente |
 
 - **Checkout:** o botão "Adquira já" só vira link com um endereço completo começando com `https://`.
-- **Vídeos:** aceita o link de compartilhar do Google Drive, YouTube ou Vimeo
-  (conversão em [`src/lib/video.ts`](src/lib/video.ts)). No Drive, o arquivo precisa estar como
-  "Qualquer pessoa com o link – Leitor". O player só carrega depois que a pessoa toca no play.
-  O Drive não é feito para muito tráfego: para a divulgação, prefira YouTube (não listado) ou Vimeo.
-- **Capa do vídeo:** ao trocar o vídeo do topo, troque também `src/assets/hero-poster-640.jpg` e
-  `hero-poster-1280.jpg` (um quadro do vídeo em 640×360 e 1280×720).
+- **Vídeos:** aceita o link de compartilhar do YouTube, Google Drive ou Vimeo
+  (conversão em [`src/lib/video.ts`](src/lib/video.ts)). Recomendado: YouTube como **"Não listado"**
+  ("Privado" não toca no site). No Drive, o arquivo precisa estar como "Qualquer pessoa com o link – Leitor",
+  e ele não é feito para muito tráfego.
+- **YouTube toca com um toque só, com som:** o player carrega depois do toque e recebe o comando de tocar
+  pela API do YouTube ([`src/lib/youtube.ts`](src/lib/youtube.ts)). No iPhone/iPad, que só liberam som se o
+  comando vier do próprio toque, o player carrega antes, escondido sob a capa (mesma técnica do
+  [lite-youtube-embed](https://github.com/paulirish/lite-youtube-embed)). A legenda automática do YouTube
+  começa desligada porque os vídeos já têm legenda gravada (o botão CC continua funcionando).
+- **Capas:** ao trocar um vídeo, troque também a capa em `src/assets/` (`hero-poster-*` ou `demo-poster-*`,
+  em 640×360 e 1280×720). A do YouTube fica em `https://i.ytimg.com/vi/<ID>/maxresdefault.jpg`.
 
 ## Publicação
 

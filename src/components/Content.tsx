@@ -6,9 +6,18 @@ import { Divider } from './Divider'
 import { Reveal } from './Reveal'
 import s from './sections.module.css'
 import { SectionTitle } from './SectionTitle'
-import { VideoPlayer } from './VideoPlayer'
+import { VideoPlayer, type Poster } from './VideoPlayer'
+import poster1280 from '../assets/demo-poster-1280.jpg'
+import poster640 from '../assets/demo-poster-640.jpg'
 
 const DEMO_GRADIENT = 'radial-gradient(110% 90% at 70% 30%, #3d362e 0%, #1c1a17 60%, #0d0c0b 100%)'
+
+// Capa do vídeo de demonstração (a mesma do YouTube)
+const DEMO_POSTER: Poster = {
+  src: poster1280,
+  srcSet: `${poster640} 640w, ${poster1280} 1280w`,
+  sizes: '(min-width: 1220px) 1180px, calc(100vw - 40px)',
+}
 
 // Itens dos módulos entram um após o outro
 const list: Variants = { hidden: {}, show: { transition: { staggerChildren: 0.09, delayChildren: 0.25 } } }
@@ -46,7 +55,7 @@ export function Content() {
         </div>
 
         <Reveal className={styles.demo}>
-          <VideoPlayer label={c.demoVideo} ariaLabel={c.playDemo} size="md" gradient={DEMO_GRADIENT} videoUrl={DEMO_VIDEO_URL} />
+          <VideoPlayer label={c.demoVideo} ariaLabel={c.playDemo} size="md" gradient={DEMO_GRADIENT} videoUrl={DEMO_VIDEO_URL} poster={DEMO_POSTER} />
         </Reveal>
       </div>
     </section>
