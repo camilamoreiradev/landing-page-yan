@@ -46,7 +46,7 @@ export function Content() {
         </div>
 
         <Reveal className={styles.demo}>
-          <VideoPlayer label={c.demoVideo} ariaLabel={c.demoVideo} size="md" gradient={DEMO_GRADIENT} videoUrl={DEMO_VIDEO_URL} />
+          <VideoPlayer label={c.demoVideo} ariaLabel={c.playDemo} size="md" gradient={DEMO_GRADIENT} videoUrl={DEMO_VIDEO_URL} />
         </Reveal>
       </div>
     </section>

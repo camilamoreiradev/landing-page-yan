@@ -31,6 +31,7 @@ export interface Copy {
   safe: string
   contentTitle: string
   demoVideo: string
+  playDemo: string
   faqTitle: string
   reviewsTitle: string
   studentName: string
@@ -57,6 +58,7 @@ export const COPY: Record<Lang, Copy> = {
     safe: 'Compra segura via Kiwify · Acesso imediato após a confirmação',
     contentTitle: 'Conteúdo',
     demoVideo: 'Vídeo de demonstração',
+    playDemo: 'Assistir vídeo de demonstração',
     faqTitle: 'Perguntas frequentes',
     reviewsTitle: 'Avaliações',
     studentName: 'Nome do aluno',
@@ -98,6 +100,7 @@ export const COPY: Record<Lang, Copy> = {
     safe: 'Secure checkout via Kiwify · Instant access after confirmation',
     contentTitle: 'Content',
     demoVideo: 'Demo video',
+    playDemo: 'Watch demo video',
     faqTitle: 'FAQ',
     reviewsTitle: 'Reviews',
     studentName: 'Student name',
@@ -136,6 +139,7 @@ export const COPY: Record<Lang, Copy> = {
     safe: 'Compra segura vía Kiwify · Acceso inmediato tras la confirmación',
     contentTitle: 'Contenido',
     demoVideo: 'Video de demostración',
+    playDemo: 'Ver video de demostración',
     faqTitle: 'Preguntas frecuentes',
     reviewsTitle: 'Opiniones',
     studentName: 'Nombre del alumno',

@@ -9,4 +9,4 @@ export const CHECKOUT_URL = 'https://pay.kiwify.com.br/L6uoBon'
  * Sem link, fica o quadro provisório com a etiqueta "[ ... ]".
  */
 export const HERO_VIDEO_URL = 'https://drive.google.com/file/d/1AkgInABJNCmP9aCNddh5LdBJFtkDv6KW/view?usp=sharing'
-export const DEMO_VIDEO_URL = ''
+export const DEMO_VIDEO_URL = 'https://drive.google.com/file/d/1nBRTen6Jjz9tAXBv5G1wYaX5F3GgVfge/view?usp=sharing'

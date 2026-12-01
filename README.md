@@ -39,7 +39,7 @@ Outros comandos:
 | --- | --- | --- |
 | Checkout Kiwify | `CHECKOUT_URL` em [`src/config.ts`](src/config.ts) | configurado |
 | Vídeo de apresentação (topo) | `HERO_VIDEO_URL` em [`src/config.ts`](src/config.ts) + capa em `src/assets/hero-poster-*.jpg` | configurado (Google Drive) |
-| Vídeo de demonstração | `DEMO_VIDEO_URL` em [`src/config.ts`](src/config.ts) | pendente |
+| Vídeo de demonstração | `DEMO_VIDEO_URL` em [`src/config.ts`](src/config.ts) | configurado (Google Drive) |
 | Textos, perguntas e avaliações | [`src/i18n/copy.ts`](src/i18n/copy.ts) | textos do protótipo |
 | Nomes dos alunos nas avaliações | `studentName` em [`src/i18n/copy.ts`](src/i18n/copy.ts) | pendente |
 
