@@ -1,7 +1,7 @@
 .footer {
   border-top: 1px solid var(--line);
   /* No celular, reserva espaço para o mini player não cobrir o rodapé no fim da página */
-  padding: 22px var(--pad-r) calc(22px + min(56vw, 260px) * 0.5625 + 12px + env(safe-area-inset-bottom)) var(--pad-l);
+  padding: 22px var(--pad-r) calc(22px + min(56vw, 260px) * 0.5625 + var(--mini-bar) + 12px + env(safe-area-inset-bottom)) var(--pad-l);
 }
 
 .inner {

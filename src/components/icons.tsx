@@ -78,3 +78,17 @@ export function UserIcon({ size = 22 }: IconProps) {
     </svg>
   )
 }
+
+/** Seis pontinhos: "segure aqui para arrastar" */
+export function GripIcon({ size = 18 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <circle cx="6" cy="9" r="1.8" />
+      <circle cx="12" cy="9" r="1.8" />
+      <circle cx="18" cy="9" r="1.8" />
+      <circle cx="6" cy="15" r="1.8" />
+      <circle cx="12" cy="15" r="1.8" />
+      <circle cx="18" cy="15" r="1.8" />
+    </svg>
+  )
+}

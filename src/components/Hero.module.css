@@ -52,6 +52,12 @@
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
 }
 
+/* Área do vídeo (no mini player fica abaixo da barra de arrastar) */
+.screen {
+  position: absolute;
+  inset: 0;
+}
+
 /* Mini player: no celular fica embaixo à direita para não cobrir o texto */
 .floating {
   position: fixed;
@@ -64,23 +70,81 @@
   border-radius: 12px;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
   animation: pin-up 0.45s var(--ease);
+  /* a largura e a proporção 16:9 são do vídeo; a barra de arrastar entra por cima, além delas */
+  box-sizing: content-box;
+  padding-top: var(--mini-bar);
 }
 
-/* Canto esquerdo: o direito é do botão "abrir em nova janela" do player do Drive */
-.close {
+.floating .screen {
+  top: var(--mini-bar);
+}
+
+/* Barra do mini player: alça de arrastar + fechar */
+.bar {
   position: absolute;
-  top: 6px;
-  left: 6px;
-  z-index: 1;
-  width: 36px;
-  height: 36px;
-  border: 0;
-  border-radius: 999px;
-  background: rgba(0, 0, 0, 0.6);
-  color: #f3eee6;
-  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--mini-bar);
+  display: flex;
+  background: #1a1815;
+  border-bottom: 1px solid rgba(243, 238, 230, 0.1);
+}
+
+.handle,
+.close {
   display: grid;
   place-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Contorno de foco por dentro: o mini player tem overflow hidden */
+.handle:focus-visible,
+.close:focus-visible {
+  outline-offset: -3px;
+}
+
+.handle {
+  flex: 1;
+  color: #a59c8f;
+  cursor: grab;
+  /* o dedo arrasta o vídeo em vez de rolar a página */
+  touch-action: none;
+  transition: color 0.2s;
+}
+
+.handle:hover,
+.dragging .handle {
+  color: #f3eee6;
+}
+
+.close {
+  flex: none;
+  width: 44px;
+  color: #f3eee6;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.close:hover {
+  background: rgba(243, 238, 230, 0.1);
+}
+
+/* Durante o arraste o vídeo não "rouba" o ponteiro nem seleciona texto */
+.dragging {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.dragging .handle {
+  cursor: grabbing;
+}
+
+.dragging iframe {
+  pointer-events: none;
 }
 
 .title {
@@ -150,11 +214,6 @@
     width: min(400px, calc(100vw - 48px));
     border-radius: 14px;
     animation-name: pin;
-  }
-
-  .close {
-    top: 8px;
-    left: 8px;
   }
 
   .title {

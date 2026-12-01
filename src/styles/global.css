@@ -11,6 +11,8 @@
   /* respiro lateral que respeita o entalhe do iPhone na horizontal */
   --pad-l: max(var(--pad-x), env(safe-area-inset-left));
   --pad-r: max(var(--pad-x), env(safe-area-inset-right));
+  /* barra de arrastar do mini player */
+  --mini-bar: 32px;
 }
 
 html[data-theme='dark'] {

@@ -1,4 +1,4 @@
-import { act, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { LangProvider } from '../i18n/LangContext'
@@ -39,6 +39,20 @@ const renderHero = () =>
   )
 
 const closeButton = () => screen.queryByRole('button', { name: 'Fechar mini player' })
+const moveHandle = () => screen.getByRole('button', { name: 'Arraste para mover o vídeo' })
+const pinnedPlayer = () => document.querySelector('[data-pinned="true"]') as HTMLElement
+
+// O jsdom não calcula layout: simula onde o mini player está na tela (janela do jsdom: 1024×768)
+function placeAt(el: HTMLElement, r: { left: number; top: number; width: number; height: number }) {
+  el.getBoundingClientRect = () =>
+    ({ ...r, x: r.left, y: r.top, right: r.left + r.width, bottom: r.top + r.height, toJSON() {} }) as DOMRect
+}
+
+function drag(handle: HTMLElement, from: [number, number], to: [number, number]) {
+  fireEvent.pointerDown(handle, { pointerId: 1, button: 0, clientX: from[0], clientY: from[1] })
+  fireEvent.pointerMove(handle, { pointerId: 1, clientX: to[0], clientY: to[1] })
+  fireEvent.pointerUp(handle, { pointerId: 1, clientX: to[0], clientY: to[1] })
+}
 
 describe('Hero', () => {
   beforeEach(() => {
@@ -128,5 +142,72 @@ describe('Hero', () => {
     scrollHero(true)
     scrollHero(false)
     expect(closeButton()).toBeInTheDocument()
+  })
+
+  describe('mini player arrastável', () => {
+    const pinAt = () => {
+      renderHero()
+      scrollHero(false)
+      const player = pinnedPlayer()
+      placeAt(player, { left: 700, top: 500, width: 262, height: 180 })
+      return player
+    }
+
+    it('arrastar pela barra leva o mini player para outro lugar', () => {
+      const player = pinAt()
+      drag(moveHandle(), [750, 510], [650, 410])
+      expect(player.style.left).toBe('600px')
+      expect(player.style.top).toBe('400px')
+    })
+
+    it('não deixa o mini player sair da tela', () => {
+      const player = pinAt()
+      drag(moveHandle(), [750, 510], [-5000, -5000])
+      expect([player.style.left, player.style.top]).toEqual(['8px', '8px'])
+
+      placeAt(player, { left: 8, top: 8, width: 262, height: 180 })
+      drag(moveHandle(), [20, 20], [9000, 9000])
+      // 1024 - 262 - 8 e 768 - 180 - 8
+      expect([player.style.left, player.style.top]).toEqual(['754px', '580px'])
+    })
+
+    it('não deixa o mini player cobrir o cabeçalho', () => {
+      const header = document.createElement('header')
+      header.getBoundingClientRect = () => ({ top: 0, bottom: 72, left: 0, right: 1024, width: 1024, height: 72 }) as DOMRect
+      document.body.append(header)
+      const player = pinAt()
+      drag(moveHandle(), [750, 510], [750, -5000])
+      expect(player.style.top).toBe('80px')
+      header.remove()
+    })
+
+    it('setas do teclado também movem o mini player', async () => {
+      const player = pinAt()
+      moveHandle().focus()
+      await userEvent.keyboard('{ArrowLeft}{ArrowUp}')
+      expect([player.style.left, player.style.top]).toEqual(['680px', '480px'])
+    })
+
+    it('ao voltar para o hero o vídeo fica no lugar dele, e o mini player lembra onde estava', () => {
+      const player = pinAt()
+      drag(moveHandle(), [750, 510], [650, 410])
+
+      scrollHero(true)
+      expect(player.style.left).toBe('')
+      expect(player.style.top).toBe('')
+
+      scrollHero(false)
+      expect([player.style.left, player.style.top]).toEqual(['600px', '400px'])
+    })
+
+    it('arrastar não recarrega o vídeo (mesmo iframe)', async () => {
+      renderHero()
+      await userEvent.click(screen.getByRole('button', { name: 'Assistir vídeo de apresentação' }))
+      const before = document.querySelector('iframe')
+      scrollHero(false)
+      placeAt(pinnedPlayer(), { left: 700, top: 500, width: 262, height: 180 })
+      drag(moveHandle(), [750, 510], [650, 410])
+      expect(document.querySelector('iframe')).toBe(before)
+    })
   })
 })

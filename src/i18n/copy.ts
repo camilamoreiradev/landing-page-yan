@@ -20,6 +20,7 @@ export interface Faq {
 
 export interface Copy {
   closeMini: string
+  moveMini: string
   themeToLight: string
   themeToDark: string
   ratingLabel: string
@@ -45,6 +46,7 @@ export interface Copy {
 export const COPY: Record<Lang, Copy> = {
   pt: {
     closeMini: 'Fechar mini player',
+    moveMini: 'Arraste para mover o vídeo',
     themeToLight: 'Ativar tema claro',
     themeToDark: 'Ativar tema escuro',
     ratingLabel: '5 de 5 estrelas',
@@ -85,6 +87,7 @@ export const COPY: Record<Lang, Copy> = {
   },
   en: {
     closeMini: 'Close mini player',
+    moveMini: 'Drag to move the video',
     themeToLight: 'Switch to light theme',
     themeToDark: 'Switch to dark theme',
     ratingLabel: '5 out of 5 stars',
@@ -122,6 +125,7 @@ export const COPY: Record<Lang, Copy> = {
   },
   es: {
     closeMini: 'Cerrar mini reproductor',
+    moveMini: 'Arrastra para mover el video',
     themeToLight: 'Activar tema claro',
     themeToDark: 'Activar tema oscuro',
     ratingLabel: '5 de 5 estrellas',
