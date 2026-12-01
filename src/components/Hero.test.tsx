@@ -104,9 +104,9 @@ describe('Hero', () => {
     expect(closeButton()).not.toBeInTheDocument()
   })
 
-  it('tocar no play troca a capa pelo player do YouTube', async () => {
+  it('vídeo de apresentação começa sozinho, sem som, e o toque abre o player do YouTube', async () => {
     renderHero()
-    expect(document.querySelector('iframe')).toBeNull()
+    expect(new URL(document.querySelector('iframe')!.src).searchParams.get('mute')).toBe('1')
     await userEvent.click(screen.getByRole('button', { name: 'Assistir vídeo de apresentação' }))
     const player = document.querySelector('iframe')!
     expect(player.src).toMatch(/^https:\/\/www\.youtube\.com\/embed\/7cZmrHpubBA\?/)

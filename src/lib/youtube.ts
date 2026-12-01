@@ -1,6 +1,8 @@
 /** O mínimo da API de iframes do YouTube que a página usa */
 export interface YouTubePlayer {
   playVideo(): void
+  unMute(): void
+  seekTo(seconds: number, allowSeekAhead: boolean): void
   /** Módulos carregados no player, ex.: ['captions'] */
   getOptions?(): string[]
   setOption?(module: string, option: string, value: unknown): void
@@ -71,4 +73,14 @@ export function needsPreparedPlayer(): boolean {
     !/CriOS|FxiOS|EdgiOS/.test(userAgent) &&
     (/^iP/.test(platform) || (platform === 'MacIntel' && maxTouchPoints > 1))
   )
+}
+
+/**
+ * Pode começar um vídeo sozinho? Não para quem pediu menos movimento no aparelho, nem no modo de
+ * economia de dados (vídeo gasta o pacote de internet do celular).
+ */
+export function allowsAutoplay(): boolean {
+  const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
+  const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData ?? false
+  return !reduceMotion && !saveData
 }

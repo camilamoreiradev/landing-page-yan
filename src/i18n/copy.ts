@@ -25,6 +25,7 @@ export interface Copy {
   themeToDark: string
   ratingLabel: string
   playHero: string
+  unmute: string
   heroVideo: string
   tagline: string
   cta: string
@@ -52,6 +53,7 @@ export const COPY: Record<Lang, Copy> = {
     themeToDark: 'Ativar tema escuro',
     ratingLabel: '5 de 5 estrelas',
     playHero: 'Assistir vídeo de apresentação',
+    unmute: 'Ativar som',
     heroVideo: 'Vídeo de apresentação',
     tagline: 'Pense menos, aprenda mais.',
     cta: 'Adquira já',
@@ -94,6 +96,7 @@ export const COPY: Record<Lang, Copy> = {
     themeToDark: 'Switch to dark theme',
     ratingLabel: '5 out of 5 stars',
     playHero: 'Watch intro video',
+    unmute: 'Turn sound on',
     heroVideo: 'Intro video',
     tagline: 'Think less, learn more.',
     cta: 'Get it now',
@@ -133,6 +136,7 @@ export const COPY: Record<Lang, Copy> = {
     themeToDark: 'Activar tema oscuro',
     ratingLabel: '5 de 5 estrellas',
     playHero: 'Ver video de presentación',
+    unmute: 'Activar sonido',
     heroVideo: 'Video de presentación',
     tagline: 'Piensa menos, aprende más.',
     cta: 'Adquiérelo ya',

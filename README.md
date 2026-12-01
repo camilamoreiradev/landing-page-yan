@@ -53,6 +53,11 @@ Outros comandos:
   comando vier do próprio toque, o player carrega antes, escondido sob a capa (mesma técnica do
   [lite-youtube-embed](https://github.com/paulirish/lite-youtube-embed)). A legenda automática do YouTube
   começa desligada porque os vídeos já têm legenda gravada (o botão CC continua funcionando).
+- **Vídeo de apresentação começa sozinho, sem som:** nenhum navegador deixa um vídeo começar sozinho com
+  som. Depois que a página carrega, a prévia roda sem som com o selo "Ativar som"; tocar no vídeo liga o
+  som e volta ao início. A capa fica por cima nos primeiros segundos, enquanto o YouTube mostra os
+  controles dele. Não começa sozinho para quem ativou "reduzir movimento" no aparelho nem no modo de
+  economia de dados (prop `autoplay` do `VideoPlayer`, em [`src/components/Hero.tsx`](src/components/Hero.tsx)).
 - **Capas:** ao trocar um vídeo, troque também a capa em `src/assets/` (`hero-poster-*` ou `demo-poster-*`,
   em 640×360 e 1280×720). A do YouTube fica em `https://i.ytimg.com/vi/<ID>/maxresdefault.jpg`.
 

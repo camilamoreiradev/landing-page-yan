@@ -92,6 +92,7 @@ export function Hero() {
               )}
               {/* Mesmo elemento no hero e no mini player: só o CSS muda, o vídeo segue tocando */}
               <div className={styles.screen}>
+                {/* Começa sozinho, sem som; depois que a pessoa fecha o mini player, não recomeça sozinho */}
                 <VideoPlayer
                   key={playerKey}
                   label={c.heroVideo}
@@ -100,6 +101,8 @@ export function Hero() {
                   gradient={HERO_GRADIENT}
                   videoUrl={HERO_VIDEO_URL}
                   poster={HERO_POSTER}
+                  autoplay={playerKey === 0}
+                  unmuteLabel={c.unmute}
                 />
               </div>
             </div>

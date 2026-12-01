@@ -92,3 +92,13 @@ export function GripIcon({ size = 18 }: IconProps) {
     </svg>
   )
 }
+
+/** Alto-falante sem som */
+export function SoundOffIcon({ size = 18 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor" />
+      <path d="m22 9-6 6M16 9l6 6" />
+    </svg>
+  )
+}

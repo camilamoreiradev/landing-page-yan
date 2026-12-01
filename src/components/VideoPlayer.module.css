@@ -62,6 +62,63 @@
   transform-origin: 0 0;
 }
 
+/* Prévia sem som: o vídeo inteiro é o botão de ligar o som; o selo fica no canto, longe do rosto e da legenda */
+.unmute {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.unmute:focus-visible {
+  outline-offset: -4px;
+}
+
+.unmuteBadge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px 9px 12px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  animation: pulse 1.8s ease-out infinite;
+  transition: transform 0.3s var(--ease);
+}
+
+.unmute:hover .unmuteBadge {
+  transform: scale(1.06);
+}
+
+/* No mini player o selo fica menor */
+.unmute-sm .unmuteBadge {
+  top: 8px;
+  left: 8px;
+  gap: 6px;
+  padding: 6px 10px 6px 8px;
+  font-size: 13px;
+}
+
+.unmute-sm .unmuteBadge svg {
+  width: 15px;
+  height: 15px;
+}
+
 .center {
   position: absolute;
   inset: 0;
@@ -120,6 +177,13 @@
 }
 
 @media (min-width: 768px) {
+  .unmute-lg .unmuteBadge {
+    top: 18px;
+    left: 18px;
+    padding: 11px 18px 11px 15px;
+    font-size: 19px;
+  }
+
   .lg {
     width: 86px;
     height: 86px;
